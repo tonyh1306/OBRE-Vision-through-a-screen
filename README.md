@@ -123,12 +123,17 @@ The app requests the following permissions (handled in `AndroidManifest.xml`):
 - Detected objects appear with bounding boxes
 - Audio feedback announces detected objects
 
+<img src="docs/images/live-video-detection.png" alt="Live video detection with a bounding box around a cat and the caption This is a cat" width="300">
+
 ##### Image Upload
 
 - Select "Upload Image" from the home menu
 - Choose an image from device gallery
 - Processing time: typically 1-3 seconds on modern devices
 - Results displayed with detected objects and optional description via Gemini API
+
+<img src="docs/images/image-upload.png" alt="Image upload screen showing a photo of sheep and its generated description" width="300">
+<img src="docs/images/description-result.png" alt="Result screen showing the text description of the sheep photo" width="300">
 
 ##### Text Recognition
 
