@@ -1,61 +1,45 @@
-# OBRE - Object Recognition for Blind and Visually-Impaired Individuals
+<div align="center">
 
-OBRE is an Android accessibility application that enables visually-impaired individuals to recognize objects and text in their environment through real-time video analysis and audio feedback.
+# OBRE
 
-## Description
+**Object recognition for blind and visually-impaired people**
 
-OBRE is an **Object Recognition Application** designed as an accessibility tool for low-vision and visually-impaired users. The app enables users to:
+An Android app that identifies what's around you and says it out loud. No login required.
 
-- **Recognize objects** from live camera feeds with real-time audio descriptions
-- **Describe uploaded images** to receive accurate object detection results
-- **Read text** in their environment in real time
-- **Control all features** through audio feedback via text-to-speech (TTS)
+[Features](#features) • [Installation](#installation--setup) • [Usage](#usage) • [Limitations](#known-limitations)
 
-The application provides an out-of-the-box experience with no login requirements, prioritizing ease of use and accessibility.
+<table>
+  <tr>
+    <th width="33%">Live detection</th>
+    <th width="33%">Image upload</th>
+    <th width="33%">Description</th>
+  </tr>
+  <tr valign="top">
+    <td><img src="docs/images/live-video-detection.png" alt="Live video detection with a bounding box around a cat and the caption This is a cat"></td>
+    <td><img src="docs/images/image-upload.png" alt="Image upload screen showing a photo of sheep and its generated description"></td>
+    <td><img src="docs/images/description-result.png" alt="Result screen showing the text description of the sheep photo"></td>
+  </tr>
+</table>
 
-## Implemented Functionality
+</div>
 
-### Current Android Implementation
+## Features
 
-1. **Live Video Object Recognition**
-   - Integrates Android CameraX API for real-time camera feed
-   - Uses YOLOv12 ONNX model via OpenCV DNN for object detection
-   - Detects objects from the COCO dataset (80+ object classes)
-   - Displays detected objects with bounding boxes on screen
-   - Audio feedback via text-to-speech announces detected objects
+- **Live object detection:** YOLOv12 (OpenCV DNN) on the CameraX feed, with bounding boxes for 80+ COCO object classes
+- **Spoken feedback:** text-to-speech announces what is detected
+- **Image analysis:** pick a gallery photo to detect objects, with optional Gemini descriptions (API key required)
+- **Accessible UI:** screen reader compatible
+- **Text recognition (in progress):** framework with a mock implementation; real OCR not yet integrated
 
-2. **Image Upload & Analysis**
-   - Users can select images from device gallery
-   - Processes uploaded images through detection algorithm
-   - Returns list of detected objects in the image
-   - Integrates with Google's Gemini API for image description (configured via API key)
+## Architecture
 
-3. **Text Recognition**
-   - Framework in place for OCR text detection from camera and images
-   - Mock implementation demonstrates the pipeline
-   - Ready for integration with Tesseract or Google Cloud Vision API
+The app follows MVC:
 
-4. **User Interface**
-   - Fragment-based Android UI with multiple screens
-   - HomeFragment: Main navigation menu
-   - VideoStreamFragment: Live camera feed with real-time object detection
-   - UploadImageFragment & UploadImageUI: Image upload and selection
-   - ResultFragment: Display detection results
-   - DetectionOverlayView: Visual overlay for detected objects on video
-   - Full accessibility support with screen reader compatibility
+- **Controller:** `MainActivity` coordinates the UI and model
+- **Model:** `MediaSource`, `MediaAlgo`, `TextRecognizer`
+- **View:** fragment-based screens (home, video stream, image upload, results) and a detection overlay
 
-5. **MVC Architecture**
-   - **Controller**: MainActivity coordinates between UI and model components
-   - **Model**: MediaSource (video/image sources), MediaAlgo (detection algorithms), TextRecognizer
-   - **View**: Fragment-based UI with accessibility features
-
-### Previous CLI Prototype Features
-
-The command-line prototype (in `/intellij` directory) demonstrated:
-
-- Object recognition from static images
-- Text recognition simulation
-- Basic MVC architecture validation
+An earlier command-line prototype lives in [`/intellij`](intellij).
 
 ## Installation & Setup
 
@@ -123,17 +107,12 @@ The app requests the following permissions (handled in `AndroidManifest.xml`):
 - Detected objects appear with bounding boxes
 - Audio feedback announces detected objects
 
-<img src="docs/images/live-video-detection.png" alt="Live video detection with a bounding box around a cat and the caption This is a cat" width="300">
-
 ##### Image Upload
 
 - Select "Upload Image" from the home menu
 - Choose an image from device gallery
 - Processing time: typically 1-3 seconds on modern devices
 - Results displayed with detected objects and optional description via Gemini API
-
-<img src="docs/images/image-upload.png" alt="Image upload screen showing a photo of sheep and its generated description" width="300">
-<img src="docs/images/description-result.png" alt="Result screen showing the text description of the sheep photo" width="300">
 
 ##### Text Recognition
 
